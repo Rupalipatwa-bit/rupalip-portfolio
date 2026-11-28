@@ -205,6 +205,27 @@
   .hk p{font-size:14.5px;color:var(--ink-soft);line-height:1.5;max-width:300px}
   .hk p b{color:var(--ink);font-weight:600}
   @media(max-width:560px){.hero-hook{grid-template-columns:1fr;gap:20px}}
+  /* hero stat strip + roles ticker */
+  .hk-stats .hstats{display:flex;gap:28px;flex-wrap:wrap}
+  .hstat{display:flex;flex-direction:column;gap:3px}
+  .hnum{font-family:var(--disp);font-weight:700;font-size:clamp(30px,3.6vw,42px);line-height:1;letter-spacing:-.02em;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hcap{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+  .role-ticker{margin-top:26px;overflow:hidden;position:relative;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .role-ticker .rt-label{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent-deep);margin-bottom:11px;display:block}
+  .role-track{display:flex;gap:10px;width:max-content;animation:rolescroll 46s linear infinite}
+  .role-ticker:hover .role-track{animation-play-state:paused}
+  .role-track span{flex:none;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--accent-deep);
+    background:rgba(107,63,160,.07);border:1px solid rgba(107,63,160,.18);border-radius:999px;padding:7px 14px;white-space:nowrap}
+  @keyframes rolescroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .ai-starters-label{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:0 0 10px}
+  @media (prefers-reduced-motion: reduce){
+    .role-track{animation:none !important;flex-wrap:wrap;width:auto}
+    .role-ticker{-webkit-mask-image:none;mask-image:none}
+  }
   .btn:hover .arr{transform:translateX(4px)}
 
   section{padding:60px 0;position:relative;z-index:1}
@@ -794,10 +815,17 @@
           <span class="hk-label">the problem i work on</span>
           <p>Hiring the right people fast, in AI and frontline teams, without letting quality slip.</p>
         </div>
-        <div class="hk">
-          <span class="hk-label">the impact</span>
-          <p>Turned hiring plans into <b>working teams shipping AI products used by millions</b>, and built a network of senior AI talent along the way.</p>
+        <div class="hk hk-stats">
+          <span class="hk-label">by the numbers</span>
+          <div class="hstats">
+            <div class="hstat"><span class="hnum" data-count="9" data-suffix="+">0</span><span class="hcap">yrs experience</span></div>
+            <div class="hstat"><span class="hnum" data-count="400" data-suffix="+">0</span><span class="hcap">hires closed</span></div>
+          </div>
         </div>
+      </div>
+      <div class="role-ticker reveal in d3" aria-label="Roles I hire for">
+        <span class="rt-label">roles i hire for</span>
+        <div class="role-track" id="roleTrack"></div>
       </div>
     </div>
     <div class="hero-portrait reveal in d2">
@@ -814,7 +842,7 @@
     <div class="about-grid">
       <div class="reveal d1">
         <p class="intro-lead">I operate as a <b>strategic business partner</b> to the teams I hire for. I know the texture of staffing, midsize, and hypergrowth alike, and I've learned that standing up a new team inside a larger company is <b>its own kind of startup</b>: little structure, high stakes, and everything to build from scratch.</p>
-        <p class="intro-sub">I've spent nine years in technical hiring across <b>SWE, AI/ML, product, and SaaS</b>, building and scaling teams from scratch, partnering with business leadership, and shaping hiring around diversity and candidate experience. I'm known for steady stakeholder management and for delivering in fast paced, global environments.</p>
+        <p class="intro-sub">I've spent my career in technical hiring across <b>SWE, AI/ML, product, and SaaS</b>, building and scaling teams from scratch, partnering with business leadership, and shaping hiring around diversity and candidate experience. I'm known for steady stakeholder management and for delivering in fast paced, global environments.</p>
 
         <div class="brings">
           <div class="blabel">// what i bring</div>
@@ -901,9 +929,10 @@
       <div class="ai-bar">
         <span class="ai-dots"><i></i><i></i><i></i></span>
         <span class="ai-title">rupali.ai — portfolio assistant</span>
-        <span class="ai-badge">demo</span>
+        <span class="ai-badge" title="Live on-page demo — answers come from Rupali's portfolio and résumé">live demo</span>
       </div>
       <div class="ai-screen" id="aiScreen"></div>
+      <p class="ai-starters-label">Tap a question to start — or type your own below ↓</p>
       <div class="ai-chips" id="aiChips"></div>
       <form class="ai-form" id="aiForm" autocomplete="off">
         <input class="ai-field" id="aiField" placeholder="Ask me anything about Rupali…" aria-label="Ask the assistant" />
@@ -1633,5 +1662,27 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+(function(){
+  var track=document.getElementById('roleTrack');
+  if(track){
+    var roles=["AI/ML","LLM & RAG","MLOps","Data Science","Data Engineering","Applied AI","Backend","Frontend","Full-Stack","Mobile","QA / Testers","DevOps","SRE","Cloud","Infrastructure","Cybersecurity","Platform / RMM","Engineering Managers","Technical Program Managers","Product Managers","Scrum Masters","ERP","SaaS"];
+    for(var c=0;c<2;c++){ roles.forEach(function(r){ var s=document.createElement('span'); s.textContent=r; if(c===1)s.setAttribute('aria-hidden','true'); track.appendChild(s); }); }
+  }
+  var nums=document.querySelectorAll('.hnum[data-count]');
+  if(nums.length){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function run(el){
+      var target=+el.getAttribute('data-count'), suf=el.getAttribute('data-suffix')||'', dur=1100, start=null;
+      if(reduce){ el.textContent=target+suf; return; }
+      function step(ts){ if(!start)start=ts; var p=Math.min((ts-start)/dur,1); var e=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*e)+suf; if(p<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    }
+    var io=new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){run(e.target);o.unobserve(e.target);}});},{threshold:.5});
+    nums.forEach(function(n){io.observe(n);});
+  }
+})();
+</script>
 </body>
 </html>
