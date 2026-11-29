@@ -198,20 +198,22 @@
   .btn-ghost{color:var(--ink);border:1px solid var(--line);background:var(--bg-2)}
   .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
   .btn .arr{transition:transform .25s}
-  .hero-hook{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:42px;padding-top:26px;border-top:1px solid var(--line)}
+  .hero-hook{display:flex;flex-direction:column;gap:26px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
   .hk-label{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
     color:var(--accent-deep);display:flex;align-items:center;gap:8px;margin-bottom:9px}
   .hk-label::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent)}
   .hk p{font-size:14.5px;color:var(--ink-soft);line-height:1.5;max-width:300px}
   .hk p b{color:var(--ink);font-weight:600}
-  @media(max-width:560px){.hero-hook{grid-template-columns:1fr;gap:20px}}
+  @media(max-width:560px){.hero-hook{gap:22px}}
   /* hero stat strip + roles ticker */
-  .hk-stats .hstats{display:flex;gap:28px;flex-wrap:wrap}
+  .hk-stats .hstats{display:flex;gap:48px;flex-wrap:wrap}
+  .hk-problem{padding-top:26px;border-top:1px solid var(--line-soft)}
+  .hk-problem p{max-width:620px}
   .hstat{display:flex;flex-direction:column;gap:3px}
   .hnum{font-family:var(--disp);font-weight:700;font-size:clamp(30px,3.6vw,42px);line-height:1;letter-spacing:-.02em;
     background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hcap{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
-  .role-ticker{margin-top:30px;padding-top:24px;border-top:1px solid var(--line-soft)}
+  .role-ticker{padding-top:26px;border-top:1px solid var(--line-soft)}
   .rt-label{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;
     text-transform:uppercase;color:var(--accent-deep);margin-bottom:14px;display:block}
   .role-marquee{overflow:hidden;position:relative;
@@ -812,10 +814,6 @@
         <a href="resume.pdf" class="btn btn-ghost" id="resumeBtn" target="_blank" rel="noopener">Download résumé</a>
       </div>
       <div class="hero-hook reveal in d3">
-        <div class="hk">
-          <span class="hk-label">the problem i work on</span>
-          <p>In fast-moving AI and tech, it’s tempting to chase unicorns and fill seats fast. I treat hiring as building a team instead — specific on the role, honest about the job, and disciplined enough to make the right call, not the quick one.</p>
-        </div>
         <div class="hk hk-stats">
           <span class="hk-label">by the numbers</span>
           <div class="hstats">
@@ -823,11 +821,15 @@
             <div class="hstat"><span class="hnum" data-count="400" data-suffix="+">0</span><span class="hcap">hires closed</span></div>
           </div>
         </div>
-      </div>
-      <div class="role-ticker reveal in d3" aria-label="Roles I hire for">
-        <span class="rt-label">roles i hire for</span>
-        <div class="role-marquee">
-          <div class="role-track" id="roleTrack"></div>
+        <div class="role-ticker" aria-label="Roles I hire for">
+          <span class="rt-label">roles i hire for</span>
+          <div class="role-marquee">
+            <div class="role-track" id="roleTrack"></div>
+          </div>
+        </div>
+        <div class="hk hk-problem">
+          <span class="hk-label">the problem i work on</span>
+          <p>In fast-moving AI and tech, it’s tempting to chase unicorns and fill seats fast. I treat hiring as building a team instead — specific on the role, honest about the job, and disciplined enough to make the right call, not the quick one.</p>
         </div>
       </div>
     </div>
